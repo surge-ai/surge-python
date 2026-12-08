@@ -71,20 +71,6 @@ class Task(APIResource):
         self.__dict__.update(response_json)
         return self
 
-    def create_response(self, answers, worker_id=None, api_key: str = None):
-        '''
-        Add a worker response for this task.
-
-        Arguments:
-            answer (List[string]): A list of the ground truth answers for this task, one for each question in the project.
-                If you don't want to set an answer for one of the questions, you can leave it blank by passing an empty string.
-        '''
-        if self.id is None or self.project_id is None:
-            raise SurgeMissingIDError
-        endpoint = f"{TASKS_ENDPOINT}/{self.id}/create-response"
-        data = {'answers': answers, 'worker_id': worker_id}
-        return self.post(endpoint, data, api_key=api_key)
-
     @staticmethod
     def _validate_json_data(data: object) -> None:
         try:
