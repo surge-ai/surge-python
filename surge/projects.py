@@ -241,20 +241,6 @@ class Project(APIResource):
         response_json = cls.get(endpoint, api_key=api_key)
         return cls(**response_json)
 
-    def list_copies(self, api_key: str = None):
-        """
-        Lists copies made from the current project.
-
-        Returns:
-            projects (list): list of Project objects.
-        """
-        endpoint = f"{PROJECTS_ENDPOINT}/{self.id}/copies"
-        response_json = self.get(endpoint, api_key=api_key)
-        projects = [
-            self.__class__(**project_json) for project_json in response_json
-        ]
-        return projects
-
     def launch(self, api_key: str = None):
         """
         Launches a project.
